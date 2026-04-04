@@ -1,12 +1,15 @@
 import React from "react";
-import { Mail, Send, Eye, MousePointer2, Reply, MessageSquare, Globe, Activity, TrendingUp, Users, Target, ShieldCheck } from "lucide-react";
+import { 
+  Mail, Send, Eye, MousePointer2, Reply, MessageSquare, Globe, Activity, TrendingUp, Users, Target, ShieldCheck, 
+  Instagram, Facebook, Linkedin, Twitter, Zap 
+} from "lucide-react";
 import { cn } from "@/lib/utils";
-import { MOCK_EMAIL_ACTIVITY } from "@/data/emailData";
+import { MOCK_ACTIVITY } from "@/data/emailData";
 import { MOCK_LEADS } from "@/data/mockLeads";
 
 export function GlobalDesktop() {
   const [isMaximized, setIsMaximized] = React.useState(false);
-  const activities = MOCK_EMAIL_ACTIVITY;
+  const activities = MOCK_ACTIVITY;
   const recentLeads = MOCK_LEADS.slice(0, 4);
 
   return (
@@ -30,10 +33,10 @@ export function GlobalDesktop() {
             <div className="flex items-center gap-3">
               {isMaximized && (
                 <button 
-                  onClick={() => setIsMaximized(false)}
-                  className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-black text-slate-400 hover:text-white uppercase tracking-widest transition-all"
+                   onClick={() => setIsMaximized(false)}
+                   className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-black text-slate-400 hover:text-white uppercase tracking-widest transition-all"
                 >
-                  Minimize Workspace
+                   Minimize Workspace
                 </button>
               )}
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
@@ -54,25 +57,43 @@ export function GlobalDesktop() {
                   style={{ animationDelay: `${i * 80}ms` }}
                >
                   <div className="w-14 h-14 rounded-2xl bg-slate-950 flex items-center justify-center shrink-0 border border-white/10 group-hover:border-indigo-500/30 transition-all shadow-inner">
-                     {e.type === "replied" && <Reply className="w-6 h-6 text-indigo-400" />}
-                     {e.type === "clicked" && <MousePointer2 className="w-6 h-6 text-amber-500" />}
-                     {e.type === "opened" && <Eye className="w-6 h-6 text-emerald-500" />}
-                     {e.type === "sent" && <Send className="w-6 h-6 text-blue-500" />}
+                     {e.platform === "instagram" && <Instagram className="w-6 h-6 text-pink-500" />}
+                     {e.platform === "facebook" && <Facebook className="w-6 h-6 text-blue-600" />}
+                     {e.platform === "linkedin" && <Linkedin className="w-6 h-6 text-blue-500" />}
+                     {e.platform === "twitter" && <Twitter className="w-6 h-6 text-sky-400" />}
+                     {e.platform === "email" && (
+                        <>
+                           {e.type === "replied" && <Reply className="w-6 h-6 text-indigo-400" />}
+                           {e.type === "clicked" && <MousePointer2 className="w-6 h-6 text-amber-500" />}
+                           {e.type === "opened" && <Eye className="w-6 h-6 text-emerald-500" />}
+                           {e.type === "sent" && <Send className="w-6 h-6 text-blue-500" />}
+                        </>
+                     )}
+                     {!e.platform && <Activity className="w-6 h-6 text-slate-500" />}
                   </div>
 
                   <div className="flex-1 min-w-0">
                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="text-sm font-black text-white uppercase tracking-tight group-hover:text-indigo-400 transition-colors">{e.leadName}</h4>
+                        <div className="flex items-center gap-2">
+                           <h4 className="text-sm font-black text-white uppercase tracking-tight group-hover:text-indigo-400 transition-colors">{e.leadName}</h4>
+                           {e.platform && (
+                              <span className="text-[8px] px-1.5 py-0.5 rounded bg-white/5 text-slate-500 font-black uppercase tracking-tighter border border-white/5">
+                                 {e.platform}
+                              </span>
+                           )}
+                        </div>
                         <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">{e.time}</span>
                      </div>
                      <p className="text-[13px] text-slate-300 font-medium leading-relaxed mb-3">{e.subject}</p>
                      <div className="flex items-center gap-4">
                         <span className={cn(
                            "px-3 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border",
-                           e.type === "replied" ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-400" :
-                              e.type === "clicked" ? "bg-amber-500/10 border-amber-500/20 text-amber-400" : "bg-white/5 border-white/10 text-slate-500"
+                           e.type === "replied" || e.type === "social_dm" ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-400" :
+                              e.type === "clicked" || e.type === "social_mention" || e.type === "social_comment" ? "bg-amber-500/10 border-amber-500/20 text-amber-400" : 
+                              e.type === "lead_ad" ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" :
+                              "bg-white/5 border-white/10 text-slate-500"
                         )}>
-                           {e.type} SIGNAL
+                           {e.type.replace("_", " ")} SIGNAL
                         </span>
                         <div className="h-4 w-px bg-white/5" />
                         <span className="text-[11px] font-black text-emerald-400">+{e.points} INFLUENCE PTS</span>

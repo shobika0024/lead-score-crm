@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { User, Settings, LogOut, ChevronDown, Award, Target, Activity } from "lucide-react";
+import { User, Settings, LogOut, ChevronDown, Award, Target, Activity, Share2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNavigate } from "react-router-dom";
 
 interface ProfileDropdownProps {
   onNavigate?: (view: string) => void;
@@ -8,6 +9,7 @@ interface ProfileDropdownProps {
 
 export function ProfileDropdown({ onNavigate }: ProfileDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="relative">
@@ -60,10 +62,18 @@ export function ProfileDropdown({ onNavigate }: ProfileDropdownProps) {
                 }}
               />
               <ProfileItem
+                icon={<Share2 className="w-4 h-4" />}
+                label="Social Connectors"
+                onClick={() => {
+                  navigate("/settings?tab=connectors");
+                  setIsOpen(false);
+                }}
+              />
+              <ProfileItem
                 icon={<Settings className="w-4 h-4" />}
                 label="System Config"
                 onClick={() => {
-                  onNavigate?.("scoring");
+                  navigate("/settings");
                   setIsOpen(false);
                 }}
               />
