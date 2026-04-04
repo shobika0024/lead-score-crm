@@ -16,8 +16,8 @@ export function ScoringRulesView() {
   return (
     <div className="space-y-6 animate-fade-up">
       <div>
-        <h2 className="font-heading font-bold text-xl text-foreground">Lead Scoring Rules</h2>
-        <p className="text-sm text-muted-foreground mt-1">Points assigned to leads based on their interactions</p>
+        <h2 className="font-heading font-black text-2xl text-white tracking-tight">Lead Scoring Rules</h2>
+        <p className="text-sm text-white/60 font-medium mt-1">Points assigned to leads based on their interactions</p>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

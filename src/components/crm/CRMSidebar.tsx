@@ -1,15 +1,16 @@
-import { LayoutDashboard, Users, GitBranch, Zap, Settings, Flame, BarChart3, Trophy, Brain } from "lucide-react";
+import { LayoutDashboard, Users, GitBranch, Zap, Flame, BarChart3, Trophy, Brain, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type View = "dashboard" | "leads" | "pipeline" | "scoring" | "analytics" | "gamification" | "ai-scoring" | "streaks";
+type View = "dashboard" | "global-desktop" | "leads" | "pipeline" | "scoring" | "analytics" | "gamification" | "ai-scoring" | "streaks";
 
 interface CRMSidebarProps {
   activeView: View;
   onViewChange: (view: View) => void;
 }
 
-const navItems: { key: View; label: string; icon: typeof LayoutDashboard }[] = [
+const navItems: { key: View; label: string; icon: any }[] = [
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { key: "global-desktop", label: "Global Matrix", icon: Globe },
   { key: "leads", label: "Leads", icon: Users },
   { key: "pipeline", label: "Pipeline", icon: GitBranch },
   { key: "analytics", label: "Analytics", icon: BarChart3 },
@@ -21,7 +22,7 @@ const navItems: { key: View; label: string; icon: typeof LayoutDashboard }[] = [
 
 export function CRMSidebar({ activeView, onViewChange }: CRMSidebarProps) {
   return (
-    <aside className="w-60 bg-sidebar border-r flex flex-col min-h-screen shrink-0 relative">
+    <aside className="w-60 bg-sidebar border-r flex flex-col h-screen sticky top-0 shrink-0 relative overflow-hidden">
       {/* Decorative gradient line */}
       <div className="absolute top-0 right-0 w-px h-full bg-gradient-to-b from-sidebar-primary/40 via-transparent to-sidebar-primary/20" />
 
@@ -37,7 +38,7 @@ export function CRMSidebar({ activeView, onViewChange }: CRMSidebarProps) {
         </div>
       </div>
 
-      <nav className="flex-1 px-3 py-4 space-y-1">
+      <nav className="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {navItems.map(item => (
           <button
             key={item.key}
@@ -61,12 +62,6 @@ export function CRMSidebar({ activeView, onViewChange }: CRMSidebarProps) {
         ))}
       </nav>
 
-      <div className="px-3 py-4 border-t border-sidebar-border">
-        <button className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm text-sidebar-foreground/60 hover:bg-sidebar-accent/40 hover:text-sidebar-accent-foreground transition-all duration-200">
-          <Settings className="w-4 h-4" />
-          Settings
-        </button>
-      </div>
     </aside>
   );
 }

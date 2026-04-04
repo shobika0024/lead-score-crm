@@ -46,7 +46,7 @@ export function getScoreLevel(score: number): ScoreLevel {
 
 export const MOCK_LEADS: Lead[] = [
   {
-    id: "1", name: "Sarah Chen", email: "sarah@techcorp.io", company: "TechCorp",
+    id: "1", name: "Sneha Reddy", email: "sneha.reddy@techcorp.in", company: "TechCorp India",
     title: "VP of Marketing", phone: "+1 (555) 123-4567", status: "qualified", score: 85,
     scoreLevel: "hot", source: "Website", assignedTo: "Alex Rivera",
     createdAt: "2024-01-15", lastActivity: "2024-03-28",
@@ -63,7 +63,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["enterprise", "high-priority"],
   },
   {
-    id: "2", name: "Marcus Johnson", email: "marcus@innovate.co", company: "InnovateCo",
+    id: "2", name: "Arjun Mehta", email: "arjun.mehta@innovate.co.in", company: "InnovateCo",
     title: "CTO", phone: "+1 (555) 234-5678", status: "proposal", score: 72,
     scoreLevel: "hot", source: "LinkedIn", assignedTo: "Jordan Kim",
     createdAt: "2024-02-01", lastActivity: "2024-03-25",
@@ -78,7 +78,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["startup", "demo-completed"],
   },
   {
-    id: "3", name: "Emily Nakamura", email: "emily@globalretail.com", company: "Global Retail Inc",
+    id: "3", name: "Ananya Iyer", email: "ananya.iyer@globalretail.in", company: "Global Retail India",
     title: "Director of Sales", phone: "+1 (555) 345-6789", status: "contacted", score: 42,
     scoreLevel: "warm", source: "Referral", assignedTo: "Alex Rivera",
     createdAt: "2024-02-15", lastActivity: "2024-03-20",
@@ -93,7 +93,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["retail", "mid-market"],
   },
   {
-    id: "4", name: "David Park", email: "david@startupxyz.io", company: "StartupXYZ",
+    id: "4", name: "Rahul Deshmukh", email: "rahul.d@startupxyz.in", company: "StartupXYZ Mumbai",
     title: "Founder & CEO", phone: "+1 (555) 456-7890", status: "new", score: 18,
     scoreLevel: "cold", source: "Cold Email", assignedTo: "Jordan Kim",
     createdAt: "2024-03-01", lastActivity: "2024-03-15",
@@ -107,7 +107,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["startup", "early-stage"],
   },
   {
-    id: "5", name: "Lisa Fernandez", email: "lisa@megafinance.com", company: "MegaFinance",
+    id: "5", name: "Kavita Nair", email: "kavita.nair@megafinance.com", company: "MegaFinance Bangalore",
     title: "Head of Operations", phone: "+1 (555) 567-8901", status: "won", score: 95,
     scoreLevel: "hot", source: "Conference", assignedTo: "Alex Rivera",
     createdAt: "2024-01-05", lastActivity: "2024-03-30",
@@ -124,7 +124,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["enterprise", "finance", "champion"],
   },
   {
-    id: "6", name: "Tom Bradley", email: "tom@cloudsystems.net", company: "CloudSystems",
+    id: "6", name: "Vikram Singh", email: "vikram.singh@cloudsystems.net.in", company: "CloudSystems Delhi",
     title: "IT Manager", phone: "+1 (555) 678-9012", status: "contacted", score: 12,
     scoreLevel: "cold", source: "Website", assignedTo: "Jordan Kim",
     createdAt: "2024-03-10", lastActivity: "2024-03-18",
@@ -153,7 +153,7 @@ export const MOCK_LEADS: Lead[] = [
     tags: ["healthcare", "compliance"],
   },
   {
-    id: "8", name: "James O'Neil", email: "james@buildright.co", company: "BuildRight",
+    id: "8", name: "Rohan Das", email: "rohan.das@buildright.co.in", company: "BuildRight Kolkata",
     title: "Sales Manager", phone: "+1 (555) 890-1234", status: "lost", score: 8,
     scoreLevel: "cold", source: "Cold Email", assignedTo: "Jordan Kim",
     createdAt: "2024-01-20", lastActivity: "2024-02-10",

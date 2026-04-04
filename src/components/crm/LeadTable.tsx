@@ -8,11 +8,13 @@ import { cn } from "@/lib/utils";
 
 interface LeadTableProps {
   leads: Lead[];
+  onUpdateLead?: (leadId: string, updates: Partial<Lead>) => void;
+  onSendEmail?: (lead: Lead) => void;
 }
 
 type SortKey = "score" | "name" | "lastActivity";
 
-export function LeadTable({ leads }: LeadTableProps) {
+export function LeadTable({ leads, onUpdateLead, onSendEmail }: LeadTableProps) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<LeadStatus | "all">("all");
   const [sortKey, setSortKey] = useState<SortKey>("score");
@@ -139,7 +141,14 @@ export function LeadTable({ leads }: LeadTableProps) {
         </div>
       </div>
 
-      {selectedLead && <LeadDetailPanel lead={selectedLead} onClose={() => setSelectedLead(null)} />}
+      {selectedLead && (
+        <LeadDetailPanel 
+          lead={selectedLead} 
+          onClose={() => setSelectedLead(null)} 
+          onUpdateLead={onUpdateLead}
+          onSendEmail={onSendEmail}
+        />
+      )}
     </>
   );
 }

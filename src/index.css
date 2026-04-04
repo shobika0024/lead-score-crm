@@ -147,4 +147,12 @@
   .shadow-elevated {
     box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04), 0 4px 12px hsl(var(--foreground) / 0.06), 0 12px 28px hsl(var(--foreground) / 0.04);
   }
+
+  @keyframes float-up-fade {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100px); opacity: 0; }
+  }
+  .animate-float-up-fade {
+    animation: float-up-fade 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
 }

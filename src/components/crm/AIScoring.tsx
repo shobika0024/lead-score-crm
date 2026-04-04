@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { Brain, Sparkles, TrendingUp, AlertTriangle, ChevronDown, ChevronUp, Lightbulb, BarChart3 } from "lucide-react";
 import { ScoreBadge } from "./ScoreBadge";
 import type { Lead } from "@/data/mockLeads";
+import { cn } from "@/lib/utils";
 
 interface AIScoringProps {
   leads: Lead[];
+  onNavigate?: (view: string) => void;
 }
 
 interface AIInsight {
@@ -124,7 +126,7 @@ function generateAIInsight(lead: Lead): AIInsight {
   };
 }
 
-export function AIScoring({ leads }: AIScoringProps) {
+export function AIScoring({ leads, onNavigate }: AIScoringProps) {
   const [expandedLead, setExpandedLead] = useState<string | null>(null);
 
   const insights = useMemo(
@@ -139,148 +141,207 @@ export function AIScoring({ leads }: AIScoringProps) {
   );
 
   const getSentimentColor = (s: AIInsight["sentiment"]) =>
-    s === "positive" ? "text-success" : s === "neutral" ? "text-accent" : "text-destructive";
+    s === "positive" ? "text-emerald-400" : s === "neutral" ? "text-amber-400" : "text-rose-400";
 
   const getSentimentBg = (s: AIInsight["sentiment"]) =>
-    s === "positive" ? "bg-success/10" : s === "neutral" ? "bg-accent/10" : "bg-destructive/10";
+    s === "positive" ? "bg-emerald-500/10 border-emerald-500/20" : 
+    s === "neutral" ? "bg-amber-500/10 border-amber-500/20" : 
+    "bg-rose-500/10 border-rose-500/20";
 
   return (
-    <div className="space-y-6 animate-fade-up">
-      {/* AI Header */}
-      <div className="glass rounded-xl p-5 shadow-elevated bg-gradient-to-r from-primary/5 to-info/5">
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-            <Brain className="w-5 h-5 text-primary" />
+    <div className="space-y-8 animate-fade-up max-w-5xl mx-auto">
+      {/* AI Header — Premium Glassmorphism Card */}
+      <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-slate-900/40 backdrop-blur-3xl p-8 shadow-2xl">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 blur-[100px] -mr-32 -mt-32" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 blur-[100px] -ml-32 -mb-32" />
+        
+        <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
+          <div className="flex items-center gap-5 flex-1">
+            <div className="w-16 h-16 rounded-[2rem] bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+              <Brain className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <h3 className="font-heading font-black text-2xl text-white tracking-tight">AI Scoring Engine</h3>
+              <p className="text-xs text-slate-400 font-medium uppercase tracking-[0.2em] mt-1">Predictive Intelligence v2.4</p>
+            </div>
           </div>
-          <div>
-            <h3 className="font-heading font-bold text-sm text-card-foreground">AI Lead Scoring Engine</h3>
-            <p className="text-[10px] text-muted-foreground">Powered by behavioral analysis & predictive modeling</p>
-          </div>
-          <div className="ml-auto text-right">
-            <p className="text-2xl font-bold text-card-foreground font-heading">{avgProbability}%</p>
-            <p className="text-[10px] text-muted-foreground">Avg Conversion Probability</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-3 gap-3">
-          <div className="text-center p-2 rounded-lg bg-success/10">
-            <p className="text-lg font-bold text-success">{insights.filter(i => i.insight.sentiment === "positive").length}</p>
-            <p className="text-[9px] text-muted-foreground uppercase">High Intent</p>
-          </div>
-          <div className="text-center p-2 rounded-lg bg-accent/10">
-            <p className="text-lg font-bold text-accent">{insights.filter(i => i.insight.sentiment === "neutral").length}</p>
-            <p className="text-[9px] text-muted-foreground uppercase">Nurturing</p>
-          </div>
-          <div className="text-center p-2 rounded-lg bg-destructive/10">
-            <p className="text-lg font-bold text-destructive">{insights.filter(i => i.insight.sentiment === "declining").length}</p>
-            <p className="text-[9px] text-muted-foreground uppercase">At Risk</p>
+          
+          <div className="flex gap-6 items-center">
+            <div className="text-right">
+              <div className="flex items-baseline gap-1 justify-end">
+                <span className="text-4xl font-black text-white font-heading">{avgProbability}</span>
+                <span className="text-indigo-400 font-bold text-lg">%</span>
+              </div>
+              <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">Global Conv. Probability</p>
+            </div>
+            <div className="w-px h-12 bg-white/10" />
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { label: "High", val: insights.filter(i => i.insight.sentiment === "positive").length, color: "text-emerald-400" },
+                { label: "Mid", val: insights.filter(i => i.insight.sentiment === "neutral").length, color: "text-amber-400" },
+                { label: "Low", val: insights.filter(i => i.insight.sentiment === "declining").length, color: "text-rose-400" }
+              ].map(stat => (
+                <div key={stat.label} className="text-center px-3 py-1.5 rounded-xl bg-white/5 border border-white/5">
+                  <p className={cn("text-sm font-black", stat.color)}>{stat.val}</p>
+                  <p className="text-[8px] text-slate-500 font-bold uppercase">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Lead Cards */}
-      <div className="space-y-3">
-        {insights.map(({ lead, insight }, idx) => {
-          const isExpanded = expandedLead === lead.id;
-          return (
-            <div
-              key={lead.id}
-              className="glass rounded-xl shadow-elevated overflow-hidden animate-slide-in"
-              style={{ animationDelay: `${idx * 60}ms` }}
-            >
-              {/* Summary Row */}
-              <button
-                onClick={() => setExpandedLead(isExpanded ? null : lead.id)}
-                className="w-full flex items-center gap-4 px-5 py-4 hover:bg-muted/30 transition-colors text-left"
+      {/* Lead Grid/Section */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between px-2">
+          <h4 className="text-xs font-black text-slate-500 uppercase tracking-[0.3em]">Analysis Pipeline</h4>
+          <div className="flex items-center gap-2 text-[10px] text-slate-400 font-bold">
+            <Sparkles className="w-3 h-3 text-indigo-400" />
+            LIVE UPDATES ACTIVE
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4">
+          {insights.map(({ lead, insight }, idx) => {
+            const isExpanded = expandedLead === lead.id;
+            return (
+              <div
+                key={lead.id}
+                className={cn(
+                  "group relative rounded-[2rem] border transition-all duration-500 overflow-hidden",
+                  isExpanded 
+                    ? "bg-slate-900/60 border-white/10 shadow-2xl scale-[1.01]" 
+                    : "bg-slate-900/20 border-white/5 hover:bg-slate-900/40 hover:border-white/10"
+                )}
+                style={{ animationDelay: `${idx * 60}ms` }}
               >
-                <ScoreBadge score={lead.score} level={lead.scoreLevel} size="sm" pulse={insight.conversionProbability >= 70} />
+                <div className={cn(
+                  "absolute inset-0 bg-gradient-to-br transition-opacity duration-500 opacity-0 group-hover:opacity-10",
+                  insight.conversionProbability >= 70 ? "from-indigo-500" : 
+                  insight.conversionProbability >= 40 ? "from-amber-500" : "from-rose-500",
+                  "to-transparent"
+                )} />
 
-                <div className="flex-1 min-w-0">
-                  <p className="font-heading font-semibold text-sm text-card-foreground">{lead.name}</p>
-                  <p className="text-[10px] text-muted-foreground">{lead.company} · {lead.title}</p>
-                </div>
-
-                {/* AI Probability */}
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-info" />
-                  <div className="text-right">
-                    <p className="text-lg font-bold font-heading text-card-foreground">{insight.conversionProbability}%</p>
-                    <p className="text-[9px] text-muted-foreground">conversion</p>
-                  </div>
-                </div>
-
-                <span className={`px-2 py-0.5 text-[10px] rounded-full font-medium ${getSentimentBg(insight.sentiment)} ${getSentimentColor(insight.sentiment)}`}>
-                  {insight.sentiment}
-                </span>
-
-                {isExpanded ? <ChevronUp className="w-4 h-4 text-muted-foreground" /> : <ChevronDown className="w-4 h-4 text-muted-foreground" />}
-              </button>
-
-              {/* Expanded Details */}
-              {isExpanded && (
-                <div className="px-5 pb-5 space-y-4 border-t border-border/30 pt-4 animate-fade-up">
-                  {/* Score Factors */}
-                  <div>
-                    <h4 className="text-xs font-semibold text-card-foreground mb-2 flex items-center gap-1.5">
-                      <BarChart3 className="w-3.5 h-3.5 text-muted-foreground" />
-                      Why this score?
-                    </h4>
-                    <div className="space-y-2">
-                      {insight.factors.map((f, i) => (
-                        <div key={i} className="flex items-center gap-3">
-                          <div className={`w-1.5 h-1.5 rounded-full ${
-                            f.direction === "positive" ? "bg-success" :
-                            f.direction === "negative" ? "bg-destructive" : "bg-muted-foreground"
-                          }`} />
-                          <div className="flex-1">
-                            <div className="flex justify-between items-center">
-                              <span className="text-xs text-card-foreground font-medium">{f.name}</span>
-                              <span className={`text-xs font-mono font-bold ${
-                                f.impact > 0 ? "text-success" : f.impact < 0 ? "text-destructive" : "text-muted-foreground"
-                              }`}>
-                                {f.impact > 0 ? "+" : ""}{f.impact} pts
-                              </span>
-                            </div>
-                            <p className="text-[10px] text-muted-foreground">{f.description}</p>
-                          </div>
+                {/* Summary Row */}
+                <button
+                  onClick={() => setExpandedLead(isExpanded ? null : lead.id)}
+                  className="relative z-10 w-full flex flex-col md:flex-row items-center gap-6 px-7 py-5 text-left"
+                >
+                  <div className="flex items-center gap-5 flex-1 min-w-0">
+                    <div className="relative">
+                      <ScoreBadge score={lead.score} level={lead.scoreLevel} size="md" pulse={insight.conversionProbability >= 70} />
+                      {insight.conversionProbability >= 80 && (
+                        <div className="absolute -top-1 -right-1 w-4 h-4 bg-indigo-500 rounded-full flex items-center justify-center border-2 border-slate-900">
+                          <Sparkles className="w-2 h-2 text-white" />
                         </div>
-                      ))}
+                      )}
+                    </div>
+                    <div 
+                      onClick={(e) => { e.stopPropagation(); onNavigate?.("leads"); }}
+                      className="cursor-pointer"
+                    >
+                      <p className="font-heading font-bold text-base text-white group-hover:text-indigo-300 transition-colors">{lead.name}</p>
+                      <p className="text-[11px] text-slate-500 font-medium">{lead.company} · {lead.title}</p>
                     </div>
                   </div>
 
-                  {/* Insights Grid */}
-                  <div className="grid grid-cols-3 gap-3">
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <TrendingUp className="w-3.5 h-3.5 text-info mb-1" />
-                      <p className="text-[10px] text-muted-foreground">Est. Timeline</p>
-                      <p className="text-xs font-semibold text-card-foreground">{insight.predictedTimeline}</p>
+                  <div 
+                    onClick={() => onNavigate?.("leads")}
+                    className="flex items-center gap-8 w-full md:w-auto justify-between md:justify-end cursor-pointer"
+                  >
+                    {/* Prob Chart Mini */}
+                    <div className="flex flex-col items-end">
+                      <div className="flex items-baseline gap-1">
+                        <span className="text-xl font-black text-white">{insight.conversionProbability}%</span>
+                        <TrendingUp className={cn("w-4 h-4", insight.conversionProbability >= 60 ? "text-emerald-400" : "text-rose-400")} />
+                      </div>
+                      <p className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Confidence Score</p>
                     </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <Sparkles className="w-3.5 h-3.5 text-accent mb-1" />
-                      <p className="text-[10px] text-muted-foreground">Best Contact</p>
-                      <p className="text-xs font-semibold text-card-foreground">{insight.bestContactTime}</p>
-                    </div>
-                    <div className="p-3 rounded-lg bg-muted/50">
-                      <AlertTriangle className="w-3.5 h-3.5 text-accent mb-1" />
-                      <p className="text-[10px] text-muted-foreground">Risk Level</p>
-                      <p className={`text-xs font-semibold ${getSentimentColor(insight.sentiment)}`}>
-                        {insight.sentiment === "positive" ? "Low" : insight.sentiment === "neutral" ? "Medium" : "High"}
-                      </p>
-                    </div>
-                  </div>
 
-                  {/* AI Recommendation */}
-                  <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/10">
-                    <Lightbulb className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                    <div>
-                      <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">AI Recommendation</p>
-                      <p className="text-xs text-card-foreground mt-0.5">{insight.recommendation}</p>
+                    <div className={cn(
+                      "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border transition-all",
+                      getSentimentBg(insight.sentiment),
+                      getSentimentColor(insight.sentiment)
+                    )}>
+                      {insight.sentiment}
+                    </div>
+
+                    <div className="p-2 rounded-xl bg-white/5 text-slate-500 group-hover:text-white transition-colors">
+                      {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                     </div>
                   </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
+                </button>
+
+                {/* Expanded Details */}
+                {isExpanded && (
+                  <div className="relative z-10 px-7 pb-7 space-y-6 animate-in fade-in slide-in-from-top-4 duration-500">
+                    <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                    
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                      {/* Score Factors */}
+                      <div className="space-y-4">
+                        <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                           <BarChart3 className="w-4 h-4 text-indigo-400" />
+                           Behavioral Insights
+                        </h4>
+                        <div className="space-y-3">
+                          {insight.factors.map((f, i) => (
+                            <div key={i} className="group/factor p-3 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-all">
+                              <div className="flex justify-between items-center mb-1">
+                                <span className="text-xs text-white font-bold">{f.name}</span>
+                                <span className={cn(
+                                  "text-[10px] font-black px-2 py-0.5 rounded-lg",
+                                  f.impact > 0 ? "bg-emerald-500/20 text-emerald-400" : "bg-rose-500/20 text-rose-400"
+                                )}>
+                                  {f.impact > 0 ? "+" : ""}{f.impact}
+                                </span>
+                              </div>
+                              <p className="text-[11px] text-slate-500 leading-relaxed font-medium">{f.description}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Prediction Engine Details */}
+                      <div className="space-y-4">
+                         <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                            <Brain className="w-4 h-4 text-purple-400" />
+                            ML Prediction Layer
+                         </h4>
+                         
+                         <div className="grid grid-cols-2 gap-3">
+                            <div className="p-4 rounded-[1.5rem] bg-slate-950/60 border border-white/5 space-y-1">
+                               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Est. Close</p>
+                               <p className="text-sm font-black text-white">{insight.predictedTimeline}</p>
+                            </div>
+                            <div className="p-4 rounded-[1.5rem] bg-slate-950/60 border border-white/5 space-y-1">
+                               <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Best Reachout</p>
+                               <p className="text-sm font-black text-white">{insight.bestContactTime}</p>
+                            </div>
+                         </div>
+
+                         {/* AI Recommendation Box */}
+                         <div className="relative group/rec p-[1px] rounded-[1.5rem] bg-gradient-to-br from-indigo-500/50 to-purple-600/50">
+                            <div className="bg-slate-950 rounded-[1.5rem] p-5">
+                               <div className="flex items-start gap-4">
+                                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center shrink-0 border border-indigo-500/20">
+                                     <Lightbulb className="w-5 h-5 text-indigo-400" />
+                                  </div>
+                                  <div>
+                                     <p className="text-[9px] text-indigo-400 font-black uppercase tracking-[0.2em] mb-1">Strategist Advice</p>
+                                     <p className="text-xs text-slate-200 font-medium leading-relaxed">{insight.recommendation}</p>
+                                  </div>
+                               </div>
+                            </div>
+                         </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
